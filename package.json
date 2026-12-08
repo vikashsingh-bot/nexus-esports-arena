@@ -1,0 +1,26 @@
+{
+  "name": "nexus-esports-arena",
+  "version": "2.0.0",
+  "description": "Nexus Esports Arena - Full-stack collegiate online tournament registration platform with Admin Portal, SQLite/MySQL database, Java Servlet, and Feedback system (BCA Project-I B308).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "esports",
+    "tournament-registration",
+    "bca-project",
+    "java-servlet",
+    "sqlite",
+    "mysql"
+  ],
+  "authors": [
+    "Avinash Kumar (13250241)",
+    "Vikash Singh Maharana (13250566)"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

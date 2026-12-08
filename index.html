@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ESPORTS | Online Tournament Platform</title>
+
+  <!-- Academic Context & Meta -->
+  <meta name="description" content="Nexus Esports Arena - BCA Project-I (B308), MMICT&BM, MM(DU). Full-stack collegiate esports tournament registration platform.">
+  <meta name="author" content="Avinash Kumar & Vikash Singh Maharana">
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6.4.0 via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- 1. NAVIGATION BAR                                                         -->
+  <!-- ========================================================================= -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+
+      <!-- Brand Logo: Origami Ribbon 'N' + NEXUS ESPORTS -->
+      <a href="#top" class="brand-logo" aria-label="Nexus Esports Home">
+        <div class="logo-svg">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 23V5L11 9V27L4 23Z" fill="url(#n_grad1)"/>
+            <path d="M11 9L18 20V5L11 9Z" fill="url(#n_grad2)"/>
+            <path d="M18 20L24 23V5L18 2V20Z" fill="url(#n_grad3)"/>
+            <defs>
+              <linearGradient id="n_grad1" x1="4" y1="5" x2="11" y2="27" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00D2FF"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="n_grad2" x1="11" y1="5" x2="18" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <linearGradient id="n_grad3" x1="18" y1="2" x2="24" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#60A5FA"/>
+                <stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">NEXUS ESPORTS</span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="#tournaments" class="nav-link">Tournaments</a></li>
+          <li class="nav-item"><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+          <li class="nav-item"><a href="#registration" class="nav-link">Register</a></li>
+          <li class="nav-item"><a href="#feedback" class="nav-link">Feedback</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions: Admin Console + Player Login -->
+      <div class="nav-actions">
+        <button type="button" class="btn-admin-nav" id="adminBtn" title="Admin Management Portal">
+          <i class="fa-solid fa-shield-halved"></i> <span id="adminBtnLabel">Admin</span>
+        </button>
+        <button type="button" class="btn-login" id="loginBtn">
+          <i class="fa-regular fa-user"></i> <span id="loginBtnLabel">Login</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================= -->
+    <!-- 2. HERO SECTION (ORIGINAL TACTICAL ARENA SVG BACKDROP)                  -->
+    <!-- ======================================================================= -->
+    <section class="hero-showcase" id="hero">
+      <div class="hero-banner-art">
+        <img src="assets/hero-arena.svg" alt="Nexus Esports Custom Tactical Arena Backdrop" class="hero-bg-img">
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-center-overlay">
+        <span class="hero-pill-tag">MMICT&BM Collegiate Championship • Session 2026-27</span>
+        <h1 class="hero-title">Compete with the Best</h1>
+        <p class="hero-subtitle">10 active tournaments across Battle Royale, FPS, MOBA &amp; Sports. Instant 1-click roster registration, live brackets &amp; player management.</p>
+        <div class="hero-actions">
+          <a href="#registration" class="btn-join-now">Join Now</a>
+          <a href="#tournaments" class="btn-browse-games">Browse Games</a>
+        </div>
+
+        <div class="hero-metrics-bar">
+          <div class="metric-pill">
+            <i class="fa-solid fa-trophy"></i>
+            <span><strong id="statTourneys">10</strong> Tournaments</span>
+          </div>
+          <div class="metric-pill">
+            <i class="fa-solid fa-users"></i>
+            <span><strong id="statEnrolled">270</strong> Slots Filled</span>
+          </div>
+          <div class="metric-pill">
+            <i class="fa-solid fa-award"></i>
+            <span><strong id="statPrize">₹2,40,000</strong> Prize Pool</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 3. TOURNAMENT CARDS SHELF (10 Cards + Filter + Search + Live Slots)     -->
+    <!-- ======================================================================= -->
+    <section class="tournaments-shelf-section" id="tournaments">
+      <div class="shelf-container">
+
+        <div class="shelf-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Tournament Filters">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+              All <span class="filter-count">10</span>
+            </button>
+            <button class="filter-pill" data-filter="battle-royale" role="tab" aria-selected="false">
+              Battle Royale <span class="filter-count">2</span>
+            </button>
+            <button class="filter-pill" data-filter="fps" role="tab" aria-selected="false">
+              FPS <span class="filter-count">3</span>
+            </button>
+            <button class="filter-pill" data-filter="moba" role="tab" aria-selected="false">
+              MOBA <span class="filter-count">3</span>
+            </button>
+            <button class="filter-pill" data-filter="sports-fighting" role="tab" aria-selected="false">
+              Sports/Fighting <span class="filter-count">2</span>
+            </button>
+          </div>
+
+          <div class="shelf-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="tournamentSearch" placeholder="Search games..." aria-label="Search tournaments by game title">
+          </div>
+        </div>
+
+        <div class="shelf-status-row">
+          <span class="shelf-status-text">Showing <strong id="visibleCount">10</strong> of 10 tournaments</span>
+          <span class="shelf-sync-badge" id="backendSyncBadge"><i class="fa-solid fa-database"></i> Live DB Sync</span>
+        </div>
+
+        <div class="shelf-cards-track" id="tournamentGrid">
+
+          <!-- CARD 1: BGMI -->
+          <article class="shelf-card" data-category="battle-royale" data-game-key="BGMI">
+            <div class="card-art-box">
+              <img src="assets/card-bgmi.jpg" alt="BGMI Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-br">Battle Royale</span>
+              <span class="card-status-dot status-live" data-status-badge="BGMI">LIVE</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">BGMI</h3>
+              <p class="card-event-name">Erangel Clash • Squad</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹35,000</span>
+                <span class="slots-tag" data-slots="BGMI">48/64</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="BGMI" style="width:75%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 15</span>
+                <span class="meta-viewers">11k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="BGMI">Register</button>
+                <button type="button" class="btn-card-info" data-details="BGMI" title="View tournament details" aria-label="View BGMI details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: Free Fire MAX -->
+          <article class="shelf-card" data-category="battle-royale" data-game-key="Free Fire">
+            <div class="card-art-box">
+              <img src="assets/card-freefire.jpg" alt="Free Fire MAX Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-br">Battle Royale</span>
+              <span class="card-status-dot status-open" data-status-badge="Free Fire">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Free Fire MAX</h3>
+              <p class="card-event-name">Bermuda Cup • Squad</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹25,000</span>
+                <span class="slots-tag" data-slots="Free Fire">32/48</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Free Fire" style="width:67%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 17</span>
+                <span class="meta-viewers">2.5k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Free Fire">Register</button>
+                <button type="button" class="btn-card-info" data-details="Free Fire" title="View tournament details" aria-label="View Free Fire MAX details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: Valorant -->
+          <article class="shelf-card" data-category="fps" data-game-key="Valorant">
+            <div class="card-art-box">
+              <img src="assets/card-valorant.jpg" alt="Valorant Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-fps">FPS</span>
+              <span class="card-status-dot status-live" data-status-badge="Valorant">LIVE</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Valorant: Zero</h3>
+              <p class="card-event-name">Radiant Spike • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹40,000</span>
+                <span class="slots-tag" data-slots="Valorant">28/32</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Valorant" style="width:88%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 19</span>
+                <span class="meta-viewers">11k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Valorant">Register</button>
+                <button type="button" class="btn-card-info" data-details="Valorant" title="View tournament details" aria-label="View Valorant details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: Counter-Strike 2 -->
+          <article class="shelf-card" data-category="fps" data-game-key="Counter-Strike 2">
+            <div class="card-art-box">
+              <img src="assets/card-cs2.jpg" alt="Counter-Strike 2 Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-fps">FPS</span>
+              <span class="card-status-dot status-open" data-status-badge="Counter-Strike 2">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Counter-Strike 2</h3>
+              <p class="card-event-name">Major Qualifiers • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹30,000</span>
+                <span class="slots-tag" data-slots="Counter-Strike 2">14/16</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Counter-Strike 2" style="width:88%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 22</span>
+                <span class="meta-viewers">11k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Counter-Strike 2">Register</button>
+                <button type="button" class="btn-card-info" data-details="Counter-Strike 2" title="View tournament details" aria-label="View Counter-Strike 2 details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: Call of Duty: Mobile -->
+          <article class="shelf-card" data-category="fps" data-game-key="Call of Duty Mobile">
+            <div class="card-art-box">
+              <img src="assets/card-codm.jpg" alt="Call of Duty: Mobile Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-fps">FPS</span>
+              <span class="card-status-dot status-open" data-status-badge="Call of Duty Mobile">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Call of Duty: Mobile</h3>
+              <p class="card-event-name">S&amp;D Series • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹20,000</span>
+                <span class="slots-tag" data-slots="Call of Duty Mobile">20/32</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Call of Duty Mobile" style="width:63%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 24</span>
+                <span class="meta-viewers">11k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Call of Duty Mobile">Register</button>
+                <button type="button" class="btn-card-info" data-details="Call of Duty Mobile" title="View tournament details" aria-label="View CODM details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 6: League of Legends -->
+          <article class="shelf-card" data-category="moba" data-game-key="League of Legends">
+            <div class="card-art-box">
+              <img src="assets/card-lol.jpg" alt="League of Legends Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-moba">MOBA</span>
+              <span class="card-status-dot status-live" data-status-badge="League of Legends">LIVE</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">League of Legends</h3>
+              <p class="card-event-name">Rift Invitational • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹30,000</span>
+                <span class="slots-tag" data-slots="League of Legends">12/16</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="League of Legends" style="width:75%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 26</span>
+                <span class="meta-viewers">16k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="League of Legends">Register</button>
+                <button type="button" class="btn-card-info" data-details="League of Legends" title="View tournament details" aria-label="View League of Legends details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 7: Dota 2 -->
+          <article class="shelf-card" data-category="moba" data-game-key="Dota 2">
+            <div class="card-art-box">
+              <img src="assets/card-dota2.jpg" alt="Dota 2 Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-moba">MOBA</span>
+              <span class="card-status-dot status-open" data-status-badge="Dota 2">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Dota 2: Aegis</h3>
+              <p class="card-event-name">Captains Mode • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹25,000</span>
+                <span class="slots-tag" data-slots="Dota 2">10/16</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Dota 2" style="width:63%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Dec 28</span>
+                <span class="meta-viewers">10k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Dota 2">Register</button>
+                <button type="button" class="btn-card-info" data-details="Dota 2" title="View tournament details" aria-label="View Dota 2 details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 8: Mobile Legends -->
+          <article class="shelf-card" data-category="moba" data-game-key="Mobile Legends">
+            <div class="card-art-box">
+              <img src="assets/card-mlbb.jpg" alt="Mobile Legends Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-moba">MOBA</span>
+              <span class="card-status-dot status-open" data-status-badge="Mobile Legends">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Mobile Legends</h3>
+              <p class="card-event-name">Campus Masters • 5v5</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹15,000</span>
+                <span class="slots-tag" data-slots="Mobile Legends">22/32</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Mobile Legends" style="width:69%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Jan 02</span>
+                <span class="meta-viewers">9.5k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Mobile Legends">Register</button>
+                <button type="button" class="btn-card-info" data-details="Mobile Legends" title="View tournament details" aria-label="View Mobile Legends details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 9: EA Sports FC -->
+          <article class="shelf-card" data-category="sports-fighting" data-game-key="EA FC (FIFA)">
+            <div class="card-art-box">
+              <img src="assets/card-eafc.jpg" alt="EA Sports FC Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-sports">Sports</span>
+              <span class="card-status-dot status-live" data-status-badge="EA FC (FIFA)">LIVE</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">EA Sports FC</h3>
+              <p class="card-event-name">Campus Derby • 1v1</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹15,000</span>
+                <span class="slots-tag" data-slots="EA FC (FIFA)">58/64</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="EA FC (FIFA)" style="width:91%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Jan 04</span>
+                <span class="meta-viewers">1.6k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="EA FC (FIFA)">Register</button>
+                <button type="button" class="btn-card-info" data-details="EA FC (FIFA)" title="View tournament details" aria-label="View EA Sports FC details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 10: Tekken 8 -->
+          <article class="shelf-card" data-category="sports-fighting" data-game-key="Tekken 8">
+            <div class="card-art-box">
+              <img src="assets/card-tekken.jpg" alt="Tekken 8 Tournament" class="card-thumb">
+              <span class="card-genre-pill genre-sports">Fighting</span>
+              <span class="card-status-dot status-open" data-status-badge="Tekken 8">OPEN</span>
+            </div>
+            <div class="card-info">
+              <h3 class="card-game-title">Tekken 8</h3>
+              <p class="card-event-name">Iron Fist Brawl • 1v1</p>
+              <div class="card-prize-row">
+                <span class="prize-tag"><i class="fa-solid fa-award"></i> ₹15,000</span>
+                <span class="slots-tag" data-slots="Tekken 8">26/32</span>
+              </div>
+              <div class="card-slot-track"><div class="card-slot-fill" data-fill="Tekken 8" style="width:81%"></div></div>
+              <div class="card-meta-line">
+                <span class="meta-time">Jan 06</span>
+                <span class="meta-viewers">2.0k Now</span>
+              </div>
+              <div class="card-btn-group">
+                <button type="button" class="btn-card-register" data-game="Tekken 8">Register</button>
+                <button type="button" class="btn-card-info" data-details="Tekken 8" title="View tournament details" aria-label="View Tekken 8 details"><i class="fa-solid fa-circle-info"></i></button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="empty-search-state" id="emptySearchState" style="display: none;">
+          <i class="fa-solid fa-gamepad"></i>
+          <p>No tournaments matched your filter or search query.</p>
+          <button type="button" class="btn-reset-filter" id="resetFilterBtn">Show All Tournaments</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 4. CHAMPIONSHIP LEADERBOARD & LIVE REGISTRATIONS FEED                   -->
+    <!-- ======================================================================= -->
+    <section class="arena-data-section" id="leaderboard">
+      <div class="data-container">
+        <div class="data-grid">
+
+          <div class="data-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">SEASON STANDINGS</span>
+                <h2 class="panel-title"><i class="fa-solid fa-ranking-star"></i> Leaderboard</h2>
+              </div>
+              <select id="leaderboardGameFilter" class="panel-select" aria-label="Filter leaderboard by game">
+                <option value="all">All Games</option>
+                <option value="Valorant">Valorant</option>
+                <option value="BGMI">BGMI</option>
+                <option value="Counter-Strike 2">Counter-Strike 2</option>
+                <option value="League of Legends">League of Legends</option>
+                <option value="Dota 2">Dota 2</option>
+                <option value="Free Fire">Free Fire</option>
+                <option value="EA FC (FIFA)">EA FC (FIFA)</option>
+                <option value="Tekken 8">Tekken 8</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="arena-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Team / Player</th>
+                    <th>Game</th>
+                    <th>Wins</th>
+                    <th class="text-right">Points</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                  <tr><td colspan="5" class="table-empty">Loading standings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="data-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">REAL-TIME ROSTER</span>
+                <h2 class="panel-title"><i class="fa-solid fa-bolt"></i> Recent Entries</h2>
+              </div>
+              <button type="button" class="btn-refresh-feed" id="refreshFeedBtn" title="Refresh live feed">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+
+            <ul class="live-feed-list" id="recentFeedList">
+              <li class="feed-empty">Loading recent entries...</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 5. UNIFIED REGISTRATION PORTAL                                          -->
+    <!-- ======================================================================= -->
+    <section class="registration-portal-section" id="registration">
+      <div class="portal-container">
+
+        <div class="portal-header text-center">
+          <span class="portal-badge">OFFICIAL REGISTRATION</span>
+          <h2 class="portal-title">Enlist in the Tournament Roster</h2>
+          <p class="portal-desc">
+            Select your tournament or click <strong>Register</strong> on any card above to auto-fill.
+            All entries are validated and persisted via <code>RegisterServlet</code> &amp; SQLite/MySQL.
+          </p>
+        </div>
+
+        <div class="portal-card" id="formCard">
+
+          <div class="form-alert" id="formAlert" role="alert" style="display: none;"></div>
+
+          <form id="registrationForm" action="RegisterServlet" method="POST" novalidate>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="player_name" class="field-label">Player Name / In-Game ID <span class="req">*</span></label>
+                <input type="text" id="player_name" name="player_name" class="field-input" placeholder="e.g. Vikash / GhostRider99" required minlength="2" maxlength="100">
+                <small class="field-error" id="nameError"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="email" class="field-label">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" class="field-input" placeholder="participant@mmdu.edu" required>
+                <small class="field-error" id="emailError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="team_name" class="field-label">Squad / Team Name <span class="opt">(Optional)</span></label>
+                <input type="text" id="team_name" name="team_name" class="field-input" placeholder="e.g. Nexus Vanguards" maxlength="100">
+                <small class="field-hint-spacer"></small>
+              </div>
+
+              <div class="form-field">
+                <label for="game" class="field-label">Tournament Game <span class="req">*</span></label>
+                <select id="game" name="game" class="field-input" required>
+                  <option value="" disabled selected>-- Choose a Tournament Title --</option>
+                  <optgroup label="Battle Royale">
+                    <option value="BGMI">BGMI (Battlegrounds Mobile India)</option>
+                    <option value="Free Fire">Free Fire MAX</option>
+                  </optgroup>
+                  <optgroup label="FPS (First-Person Shooter)">
+                    <option value="Valorant">Valorant: Zero</option>
+                    <option value="Counter-Strike 2">Counter-Strike 2</option>
+                    <option value="Call of Duty Mobile">Call of Duty: Mobile</option>
+                  </optgroup>
+                  <optgroup label="MOBA">
+                    <option value="League of Legends">League of Legends</option>
+                    <option value="Dota 2">Dota 2: Aegis</option>
+                    <option value="Mobile Legends">Mobile Legends</option>
+                  </optgroup>
+                  <optgroup label="Sports / Fighting">
+                    <option value="EA FC (FIFA)">EA Sports FC</option>
+                    <option value="Tekken 8">Tekken 8</option>
+                  </optgroup>
+                </select>
+                <small class="field-error" id="gameError"></small>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-roster" id="submitBtn">
+              Confirm &amp; Enlist Now
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 6. PLAYER FEEDBACK & RATINGS SYSTEM                                     -->
+    <!-- ======================================================================= -->
+    <section class="feedback-section" id="feedback">
+      <div class="data-container">
+
+        <div class="feedback-header text-center">
+          <span class="portal-badge">COMMUNITY VOICE</span>
+          <h2 class="portal-title">Player Feedback &amp; Arena Reviews</h2>
+          <p class="portal-desc">Share your experience, report bugs, or suggest improvements for upcoming collegiate seasons.</p>
+        </div>
+
+        <div class="data-grid">
+
+          <!-- Left: Submit Feedback Form -->
+          <div class="data-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">SUBMIT REVIEW</span>
+                <h3 class="panel-title"><i class="fa-regular fa-comment-dots"></i> Send Feedback</h3>
+              </div>
+            </div>
+
+            <div class="form-alert" id="feedbackAlert" role="alert" style="display: none;"></div>
+
+            <form id="feedbackForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fb_name" class="field-label">Your Name <span class="req">*</span></label>
+                  <input type="text" id="fb_name" class="field-input" placeholder="e.g. Avinash Kumar" required maxlength="100">
+                </div>
+                <div class="form-field">
+                  <label for="fb_email" class="field-label">Email <span class="req">*</span></label>
+                  <input type="email" id="fb_email" class="field-input" placeholder="student@mmdu.edu" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fb_category" class="field-label">Category</label>
+                  <select id="fb_category" class="field-input">
+                    <option value="Tournament">Tournament Experience</option>
+                    <option value="UI/UX">UI / UX Design</option>
+                    <option value="Suggestion">Feature Suggestion</option>
+                    <option value="Bug Report">Bug Report</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <span class="field-label">Rating <span class="req">*</span></span>
+                  <div class="star-rating-input" id="starRatingInput" role="radiogroup" aria-label="Star rating">
+                    <button type="button" class="star-btn active" data-rating="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+                    <span class="rating-label" id="ratingValueText">5 / 5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="fb_message" class="field-label">Your Feedback <span class="req">*</span></label>
+                <textarea id="fb_message" class="field-input field-textarea" rows="3" placeholder="Tell us what worked well or what we should improve..." required minlength="8" maxlength="1000"></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit-roster" id="feedbackSubmitBtn">Submit Feedback</button>
+            </form>
+          </div>
+
+          <!-- Right: Recent Community Feedback Wall -->
+          <div class="data-panel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-eyebrow">VERIFIED REVIEWS</span>
+                <h3 class="panel-title"><i class="fa-solid fa-star"></i> Recent Feedback</h3>
+              </div>
+              <div class="avg-rating-pill" id="avgRatingPill">
+                <i class="fa-solid fa-star"></i> <strong id="avgRatingVal">4.7</strong> <span>(<span id="totalFeedbackCount">3</span>)</span>
+              </div>
+            </div>
+
+            <ul class="feedback-list" id="feedbackList">
+              <li class="feed-empty">Loading community feedback...</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="academic-note text-center">
+          <span>Project-I (B308), BCA 3rd Sem • M.M. Institute of Computer Technology &amp; Business Management, MM(DU)</span>
+          <span>Guide: Dr. Poonam Singh • Team: Avinash Kumar (13250241) &amp; Vikash Singh Maharana (13250566)</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- 7. CONFIRMATION MODAL                                                   -->
+    <!-- ======================================================================= -->
+    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-card">
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+        <div class="modal-check-icon"><i class="fa-solid fa-check"></i></div>
+        <h3 class="modal-heading">Registration Confirmed</h3>
+        <p class="modal-sub">Your entry has been saved to the Nexus Esports Arena database.</p>
+
+        <div class="modal-meta-box">
+          <div class="modal-meta-row"><span>Entry ID:</span><strong class="text-blue" id="modalRegId">#NX-1007</strong></div>
+          <div class="modal-meta-row"><span>Player:</span><strong id="modalPlayerName">Avinash Kumar</strong></div>
+          <div class="modal-meta-row" id="modalTeamRow" style="display: none;"><span>Squad / Team:</span><strong id="modalTeamName">-</strong></div>
+          <div class="modal-meta-row"><span>Email:</span><strong id="modalEmail">avinash@example.com</strong></div>
+          <div class="modal-meta-row"><span>Tournament:</span><strong class="text-blue" id="modalGame">Valorant</strong></div>
+          <div class="modal-meta-row"><span>Status:</span><strong style="color: #10b981;"><i class="fa-solid fa-circle-check"></i> Verified Active</strong></div>
+        </div>
+
+        <button type="button" class="btn-modal-ok" id="modalOkBtn">Done</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 8. PLAYER LOGIN / MY PASSES MODAL                                       -->
+    <!-- ======================================================================= -->
+    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-card modal-card-wide">
+        <button class="modal-close" id="loginCloseBtn" aria-label="Close player portal">&times;</button>
+        <div class="modal-header-left">
+          <span class="portal-badge">PLAYER HUB</span>
+          <h3 class="modal-heading">Player Login &amp; Tournament Passes</h3>
+          <p class="modal-sub">Sign in with your registration email to view or withdraw your active tournament passes.</p>
+        </div>
+
+        <div class="form-alert" id="loginAlert" role="alert" style="display: none;"></div>
+
+        <form id="loginForm" class="login-form-box">
+          <div class="login-input-row">
+            <input type="email" id="loginEmailInput" class="field-input" placeholder="Enter your email (e.g. aman.sharma@mmdu.edu)" required>
+            <button type="submit" class="btn-login-submit" id="loginSubmitBtn">Check Passes</button>
+          </div>
+        </form>
+
+        <div id="playerPassesSection" style="display: none;">
+          <div class="passes-header">
+            <span>Signed in as <strong id="activePlayerDisplay" class="text-blue">Player</strong></span>
+            <button type="button" class="btn-logout-link" id="logoutBtn">Switch Account</button>
+          </div>
+          <ul class="passes-list" id="playerPassesList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 9. TOURNAMENT DETAILS MODAL                                             -->
+    <!-- ======================================================================= -->
+    <div class="modal-overlay" id="detailsModal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-card modal-card-wide">
+        <button class="modal-close" id="detailsCloseBtn" aria-label="Close tournament details">&times;</button>
+        <div class="details-banner">
+          <img src="" alt="" id="detailsImg" class="details-banner-img">
+          <div class="details-banner-overlay">
+            <span class="card-genre-pill" id="detailsGenre">FPS</span>
+            <h3 id="detailsTitle">Valorant: Zero</h3>
+            <p id="detailsSubtitle">Radiant Spike 5v5 Showdown</p>
+          </div>
+        </div>
+
+        <div class="details-stats-grid">
+          <div class="detail-box"><span>Format</span><strong id="detailsFormat">5v5 Standard</strong></div>
+          <div class="detail-box"><span>Prize Pool</span><strong id="detailsPrize" class="text-blue">₹40,000</strong></div>
+          <div class="detail-box"><span>Match Date</span><strong id="detailsDate">Dec 19, 2026</strong></div>
+          <div class="detail-box"><span>Slots Filled</span><strong id="detailsSlots">28 / 32</strong></div>
+        </div>
+
+        <div class="details-rules">
+          <h4>Tournament Rules &amp; Check-In</h4>
+          <ul>
+            <li>Valid MM(DU) / collegiate email required for bracket verification.</li>
+            <li>Lobby check-in opens 30 minutes prior to scheduled match start.</li>
+            <li>Standard competitive anti-cheat and fair-play rules apply.</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-submit-roster" id="detailsRegisterBtn">Register for this Tournament</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 10. ADMIN ACCESS & USER MANAGEMENT CONSOLE MODAL                        -->
+    <!-- ======================================================================= -->
+    <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-card modal-card-admin">
+        <button class="modal-close" id="adminCloseBtn" aria-label="Close admin console">&times;</button>
+
+        <!-- View A: Admin Sign-In -->
+        <div id="adminLoginView">
+          <span class="portal-badge">RESTRICTED ACCESS</span>
+          <h3 class="modal-heading">Administrator Sign In</h3>
+          <p class="modal-sub">Authenticate to manage players, tournament entries, capacities, and feedback moderation.</p>
+
+          <div class="form-alert" id="adminLoginAlert" role="alert" style="display: none;"></div>
+
+          <form id="adminLoginForm">
+            <div class="form-field">
+              <label for="adminEmailInput" class="field-label">Admin Email</label>
+              <input type="email" id="adminEmailInput" class="field-input" value="admin@nexusarena.edu" required>
+            </div>
+            <div class="form-field">
+              <label for="adminPasswordInput" class="field-label">Password</label>
+              <input type="password" id="adminPasswordInput" class="field-input" placeholder="Enter administrator password" required>
+            </div>
+            <button type="submit" class="btn-submit-roster" id="adminLoginSubmitBtn">Sign In to Admin Console</button>
+          </form>
+
+          <div class="admin-demo-hint">
+            <i class="fa-solid fa-key"></i>
+            <span>Demo Admin: <code>admin@nexusarena.edu</code> / <code>NexusAdmin@2026</code></span>
+          </div>
+        </div>
+
+        <!-- View B: Authenticated Admin Management Console -->
+        <div id="adminConsoleView" style="display: none;">
+          <div class="admin-top-bar">
+            <div>
+              <span class="portal-badge">ADMIN CONSOLE</span>
+              <h3 class="modal-heading">Nexus Arena User &amp; Operations Manager</h3>
+              <p class="modal-sub" id="adminSignedInAs">Signed in as Arena Administrator</p>
+            </div>
+            <div class="admin-top-actions">
+              <a href="/api/admin/export" class="btn-admin-secondary" download><i class="fa-solid fa-file-csv"></i> Export CSV</a>
+              <button type="button" class="btn-admin-secondary" id="adminRefreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+              <button type="button" class="btn-admin-danger" id="adminLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+            </div>
+          </div>
+
+          <div class="form-alert" id="adminActionAlert" role="alert" style="display: none;"></div>
+
+          <!-- KPI Strip -->
+          <div class="admin-kpi-grid">
+            <div class="admin-kpi"><span>Registrations</span><strong id="kpiRegs">0</strong></div>
+            <div class="admin-kpi"><span>Users / Players</span><strong id="kpiUsers">0</strong></div>
+            <div class="admin-kpi"><span>Tournaments</span><strong id="kpiTourneys">0</strong></div>
+            <div class="admin-kpi"><span>Feedback Items</span><strong id="kpiFeedback">0</strong></div>
+          </div>
+
+          <!-- Navigation Tabs + Filter Search -->
+          <div class="admin-tabs-row">
+            <div class="admin-tabs" role="tablist">
+              <button type="button" class="admin-tab active" data-admin-tab="registrations">Registrations</button>
+              <button type="button" class="admin-tab" data-admin-tab="users">Manage Users</button>
+              <button type="button" class="admin-tab" data-admin-tab="tournaments">Tournaments</button>
+              <button type="button" class="admin-tab" data-admin-tab="feedback">Feedback</button>
+            </div>
+            <input type="search" id="adminSearchInput" class="admin-search-input" placeholder="Search users, emails, games...">
+          </div>
+
+          <!-- Dynamic Table Area -->
+          <div class="admin-table-container" id="adminTableContainer">
+            <p class="table-empty">Loading admin records...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 11. FOOTER                                                                -->
+  <!-- ========================================================================= -->
+  <footer class="bottom-bar">
+    <div class="footer-container">
+
+      <div class="footer-social-left">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+
+      <div class="footer-title-center">
+        <span>Nexus Esports Arena • BCA Project-I (B308)</span>
+      </div>
+
+      <div class="footer-actions-right">
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#top" class="grid-app-icon" title="Back to top" aria-label="Back to top"><i class="fa-solid fa-grip"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>

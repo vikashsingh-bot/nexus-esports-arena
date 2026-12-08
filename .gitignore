@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies (none required, zero-dep project)
+node_modules/
+
+# SQLite transient journal/lock files (keep nexus_arena.db clean for GitHub)
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Compiled Java classes & logs
+WEB-INF/classes/
+*.class
+*.log
